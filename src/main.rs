@@ -105,7 +105,8 @@ fn fetch_models(client: &Client, key: &str) -> Result<Vec<ModelInfo>> {
         .filter(|m| m.active.unwrap_or(true))
         .filter(|m| {
             let id = m.id.to_lowercase();
-            !(id.contains("whisper") || id.contains("tts") || id.contains("guard"))
+            // whisper = speech-to-text, tts/orpheus = text-to-speech, guard = safety classifiers
+            !["whisper", "tts", "orpheus", "guard"].iter().any(|w| id.contains(w))
         })
         .collect();
     models.sort_by(|a, b| a.id.cmp(&b.id));
